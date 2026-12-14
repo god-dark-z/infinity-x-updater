@@ -1,22 +1,38 @@
-Infinity X v3.12 Changelog (since 10/08/2026)
+Infinity X v4.3 Changelog (Android 17 / CP2A.260605.016 - X6837 "Infinix HOT 40 Pro")
 
-- Bump Android Security Patch Level to August 2026
-- Implement iOS-style Dynamic Island feature
-- Introduce Real-time lyrics card in dynamic bar for music playing (grepfox)
-- Implement Real-time lyrics for music playing on lockscreen
-- Fix Android/data folder storage access/null-creation issues for devices that use TWRP / older version OrangeFox recovery for flashing instead AOSP/Infinity-X recovery (cevente)
-- Use MD3 variable fonts across more different parts of UI, Launcher, Settings
-- Add one-time hotspot data sharing limit (beingashwani)
-- Add optional compact circle style for dynamic bar (Ghosuto)
-- Fix notification shelf transparency when translucent ls notifications enabled
-- Fix some constant CPU overhead and log spam on older kernel devices
-- Fix some custom rom hide sysprop | crash issues (rmp22)
-- Ensure only json files are imported in import Pif json preference
-- Fix some truncation issues for more clock styles
-- Improve launcher custom color picker dialog layout
-- fixed system_server → unusually high CPU
-- fixed Fingerprint-related process/service → high CPU
-- fixed vibration
-- fixed hwservicemanager → extremely frequent logs, roughly every 0.5 s
-- fixed Gaming performance becomes unstable
-- fixed Reducing background/foreground process limits makes gaming smooth (But doing that causes fingerprint functionality/service to crash)
+Device tree
+- Updated device tree and vendor tree to the ProjectInfinity-X upstream lineage-24.0 trees
+- Switched the kernel to the halcyonlv GKI 5.10.270 prebuilt (Image.gz + dtb + dtbo + ramdisk + vendor_dlkm)
+- Removed the 6.12-only product includes (vendor/gapps, vendor/face, vendor/mtk-bypass-charge, vendor/transsion-camera)
+- Added the custom bootanimation to the ROM
+
+Build / release
+- Switched the release build from userdebug to user (no su/adbroot SELinux domains, no adb-root policy)
+- Fixed the build fingerprint coherence: ro.build / ro.system / ro.vendor / ro.product build.fingerprint are now identical
+- Replaced the stale Android 13 fingerprint string with the real Android 17 / CP2A.260605.016 fingerprint
+- Numeric build number instead of the "eng.androi" placeholder
+- Signing keys moved to a private repository so future OTA packages keep verifying
+
+Telephony
+- Restored the full MediaTek IMS stack (MA client layer) - VoLTE / IMS was non-functional because the IMS repository had been replaced by a stripped variant
+- Merged the upstream IMS properties (volte / wfc support)
+- Renamed the vendor side videotelephony HAL module to vendor.mediatek.hardware.videotelephony@1.0_vendor (keeps the original file name) to resolve a duplicate module conflict
+- Restored the cdma.xml / mbms.xml telephony permission files
+
+Apps
+- Dolby Atmos: switched to the current Android 17 Lunaris Dolby tree (new UI) and fixed the app crash on start when the DAP effect is unavailable
+- Added the Messages app (messaging + com.android.messaging.allowlist) - the built-in SMS UI was missing
+- Added the MediaTek codec2 (c2-mtk) and memtrack HAL services that were dropped by the device tree update
+
+Camera
+- RAW camera support enabled (patched libmtkcam_metastore.so with the re-ordered sensor configuration) - no root module needed anymore
+
+Bootloader / Fenrir
+- Added the Fenrir compatibility patches (vendorsetup.sh): libfs_avb accepts the green state, fastbootd always reports the device as unlocked, plus the build guard that stops the build if the patches fail to apply
+- Shipped the patched LK (lk.img)
+
+Updater
+- Updater now reads the update list from the infinity-x-updater repository instead of the upstream devices repository (where no X6837 entry existed at all)
+- Update entries are compared against the build date of the running ROM, so the build you just flashed is no longer offered again
+- Added the changelog link for this device
+- Support for updates that are published in several parts (needed for ROM packages above the 2 GiB release asset limit)

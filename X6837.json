@@ -1,12 +1,16 @@
 {
     "response": [
         {
-            "filename": "Project_Infinity-X-3.12-X6837-18.09.2026-GAPPS-UNOFFICIAL.zip",
-            "download": "https://github.com/god-dark-z/infinity-x-updater/releases/download/v3.12-sep/Project_Infinity-X-3.12-X6837-18.09.2026-GAPPS-UNOFFICIAL.zip",
-            "timestamp": 1789764033,
-            "md5": "03f0796b0488a1b2a204955ac49e3c8d",
-            "size": 2026710391,
-            "version": "3.12"
+            "filename": "Project_Infinity-X-4.3-X6837-13.12.2026-GAPPS-UNOFFICIAL.zip",
+            "download": "https://github.com/god-dark-z/infinity-x-updater/releases/download/v4.3-20261214-0323/Project_Infinity-X-4.3-X6837-13.12.2026-GAPPS-UNOFFICIAL.zip.part00",
+            "parts": [
+                "https://github.com/god-dark-z/infinity-x-updater/releases/download/v4.3-20261214-0323/Project_Infinity-X-4.3-X6837-13.12.2026-GAPPS-UNOFFICIAL.zip.part00",
+                "https://github.com/god-dark-z/infinity-x-updater/releases/download/v4.3-20261214-0323/Project_Infinity-X-4.3-X6837-13.12.2026-GAPPS-UNOFFICIAL.zip.part01"
+            ],
+            "timestamp": 1797198234,
+            "md5": "45b73ff32eaf73842baefc2abb98745a",
+            "size": 2417667727,
+            "version": "4.3"
         }
     ]
 }

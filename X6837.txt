@@ -1,38 +1,31 @@
-Infinity X v4.3 Changelog (Android 17 / CP2A.260605.016 - X6837 "Infinix HOT 40 Pro")
+Project Infinity-X v4.3 for Infinix X6837 (HOT 40 Pro)
+Android 17 / CP2A.260605.016 - release-keys - user build
 
-Device tree
-- Updated device tree and vendor tree to the ProjectInfinity-X upstream lineage-24.0 trees
-- Switched the kernel to the halcyonlv GKI 5.10.270 prebuilt (Image.gz + dtb + dtbo + ramdisk + vendor_dlkm)
-- Removed the 6.12-only product includes (vendor/gapps, vendor/face, vendor/mtk-bypass-charge, vendor/transsion-camera)
-- Added the custom bootanimation to the ROM
+Whats new in this build
+=======================
+* FIXED: no more keypress / lock / unlock / dock / NFC / screenshot sounds.
+  The AOSP UI sound package was never inherited, so /product/media/audio/ui was
+  empty and the audio server logged "no effects to load". The product now
+  inherits frameworks/base/data/sounds/AudioPackage14.mk.
+* FIXED: VoLTE / IMS was not registering because the IMS MA layer was missing.
+  The full MTK IMS stack (libimsma, libsignal, libsource, libmtk_vt_service,
+  libvcodec_cap, mediatek-ims-base, vtservice, ...) is back in system_ext.
+* FIXED: coherent build identity for banking / payment apps. All fingerprints
+  (ro.build / ro.system.build / ro.vendor.build / ro.product.build) are now
+  identical and contain no "eng." / "userdebug" strings:
+  Infinix/infinity_X6837/X6837:17/CP2A.260605.016/<build number>:user/release-keys
+* FIXED: the updater no longer offers the build you just installed, and the
+  update is now served straight from Cloudflare R2 with resumable downloads.
+* NEW: Dolby Atmos with the refreshed Android 17 UI, and the crash on launch is
+  fixed (the DAP audio effect is now optional).
+* NEW: built-in Messages (SMS) app restored to the app drawer.
+* NEW: media C2 (c2-mtk) and memtrack HAL services restored.
+* NEW: RAW camera support enabled (RAW-capable MTK camera library).
+* KernelSU support kept in the kernel source (flash separately if you want it).
+* Fenrir bootloader compatibility patches included (vendorsetup.sh).
 
-Build / release
-- Switched the release build from userdebug to user (no su/adbroot SELinux domains, no adb-root policy)
-- Fixed the build fingerprint coherence: ro.build / ro.system / ro.vendor / ro.product build.fingerprint are now identical
-- Replaced the stale Android 13 fingerprint string with the real Android 17 / CP2A.260605.016 fingerprint
-- Numeric build number instead of the "eng.androi" placeholder
-- Signing keys moved to a private repository so future OTA packages keep verifying
+Device: Infinix X6837 (Infinix HOT 40 Pro)
+Kernel: 5.10.270 GKI (halcyonlv prebuilt)
+Build type: user - release-keys - SELinux enforcing
 
-Telephony
-- Restored the full MediaTek IMS stack (MA client layer) - VoLTE / IMS was non-functional because the IMS repository had been replaced by a stripped variant
-- Merged the upstream IMS properties (volte / wfc support)
-- Renamed the vendor side videotelephony HAL module to vendor.mediatek.hardware.videotelephony@1.0_vendor (keeps the original file name) to resolve a duplicate module conflict
-- Restored the cdma.xml / mbms.xml telephony permission files
-
-Apps
-- Dolby Atmos: switched to the current Android 17 Lunaris Dolby tree (new UI) and fixed the app crash on start when the DAP effect is unavailable
-- Added the Messages app (messaging + com.android.messaging.allowlist) - the built-in SMS UI was missing
-- Added the MediaTek codec2 (c2-mtk) and memtrack HAL services that were dropped by the device tree update
-
-Camera
-- RAW camera support enabled (patched libmtkcam_metastore.so with the re-ordered sensor configuration) - no root module needed anymore
-
-Bootloader / Fenrir
-- Added the Fenrir compatibility patches (vendorsetup.sh): libfs_avb accepts the green state, fastbootd always reports the device as unlocked, plus the build guard that stops the build if the patches fail to apply
-- Shipped the patched LK (lk.img)
-
-Updater
-- Updater now reads the update list from the infinity-x-updater repository instead of the upstream devices repository (where no X6837 entry existed at all)
-- Update entries are compared against the build date of the running ROM, so the build you just flashed is no longer offered again
-- Added the changelog link for this device
-- Support for updates that are published in several parts (needed for ROM packages above the 2 GiB release asset limit)
+Changelog / release notes: https://github.com/god-dark-z/infinity-x-updater

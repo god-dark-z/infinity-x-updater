@@ -1,31 +1,36 @@
-Project Infinity-X v4.3 for Infinix X6837 (HOT 40 Pro)
-Android 17 / CP2A.260605.016 - release-keys - user build
+Project Infinity-X v4.3 - X6837 (Infinix HOT 40 Pro) - Android 17
 
-Whats new in this build
-=======================
-* FIXED: no more keypress / lock / unlock / dock / NFC / screenshot sounds.
-  The AOSP UI sound package was never inherited, so /product/media/audio/ui was
-  empty and the audio server logged "no effects to load". The product now
-  inherits frameworks/base/data/sounds/AudioPackage14.mk.
-* FIXED: VoLTE / IMS was not registering because the IMS MA layer was missing.
-  The full MTK IMS stack (libimsma, libsignal, libsource, libmtk_vt_service,
-  libvcodec_cap, mediatek-ims-base, vtservice, ...) is back in system_ext.
-* FIXED: coherent build identity for banking / payment apps. All fingerprints
-  (ro.build / ro.system.build / ro.vendor.build / ro.product.build) are now
-  identical and contain no "eng." / "userdebug" strings:
-  Infinix/infinity_X6837/X6837:17/CP2A.260605.016/<build number>:user/release-keys
-* FIXED: the updater no longer offers the build you just installed, and the
-  update is now served straight from Cloudflare R2 with resumable downloads.
-* NEW: Dolby Atmos with the refreshed Android 17 UI, and the crash on launch is
-  fixed (the DAP audio effect is now optional).
-* NEW: built-in Messages (SMS) app restored to the app drawer.
-* NEW: media C2 (c2-mtk) and memtrack HAL services restored.
-* NEW: RAW camera support enabled (RAW-capable MTK camera library).
-* KernelSU support kept in the kernel source (flash separately if you want it).
-* Fenrir bootloader compatibility patches included (vendorsetup.sh).
+Build notes
+- Device tree: mmtem55 android_device_infinix_X6837 (lineage-24.0) adapted for Infinity-X
+- Vendor tree: mmtem55 android_vendor_infinix_X6837 (lineage-24.0) adapted for Infinity-X
+- Kernel: halcyonlv device_infinix_X6837-kernel, GKI 5.10.270 (Mimi) prebuilt
+- Build variant: userdebug, numeric BUILD_NUMBER
+- Build fingerprint: original device-tree value (Infinix/X6837-OP/Infinix-X6837:13/TP1A.220624.014/240929V1624:user/release-keys)
 
-Device: Infinix X6837 (Infinix HOT 40 Pro)
-Kernel: 5.10.270 GKI (halcyonlv prebuilt)
-Build type: user - release-keys - SELinux enforcing
+Fixes in this build
+- UI sound effects restored: the AOSP AudioPackage14 product inherit is back, so
+  /product/media/audio/ui/ is populated (25 files: keypress, lock/unlock, dock,
+  NFC, camera, screenshot) and the audio server no longer logs
+  "effects loading completed, no effects to load".
+- VoLTE / IMS: the full MediaTek IMS MA layer is shipped again (libimsma,
+  libsignal, libsource, libvcodec_cap, libmtk_vt_service, vtservice, IMS jars),
+  the videotelephony HAL was renamed to avoid the partition clash with the
+  vendor tree, and the IMS/VoLTE properties are set.
+- Dolby Atmos: the DS2/DAX feature is now enabled, so the LunarisDolby toggle
+  can create the Dolby DAP effect instead of being greyed out.
+- System Updater: the metadata URL points to god-dark-z/infinity-x-updater and a
+  Cloudflare R2 mirror is used as fallback, so the update check works on mobile
+  networks that cannot reach raw.githubusercontent.com. The metadata timestamp is
+  the build time of the ROM, so an already installed build is never offered again.
+- Multi-part download support in the updater for ROMs above the 2 GiB limit.
+- RAW camera works without root (patched libmtkcam_metastore.so).
+- Fenrir bootloader compatibility patches (vendorsetup.sh, fastbootd bypass).
+- Custom boot animation included.
 
-Changelog / release notes: https://github.com/god-dark-z/infinity-x-updater
+Branches
+- god-dark-z/device_infinix_X6837 @ infinityX
+- god-dark-z/vendor_infinix_X6837 @ infinityX
+- god-dark-z/android_vendor_mediatek_ims @ infinityX
+- god-dark-z/hardware_dolby_lunaris @ infinityX
+- god-dark-z/vendor_infinity @ infinityX
+- god-dark-z/packages_apps_Updater @ infinityX

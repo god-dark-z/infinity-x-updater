@@ -1,12 +1,12 @@
 {
-  "response": [
-    {
-      "filename": "Project_Infinity-X-4.3-X6837-14.12.2026-GAPPS-UNOFFICIAL.zip",
-      "download": "https://pub-1fdd11e5d0d64a09a0d385ac24b344fb.r2.dev/ota/X6837/4.3/Project_Infinity-X-4.3-X6837-14.12.2026-GAPPS-UNOFFICIAL.zip",
-      "timestamp": 1797244522,
-      "md5": "8ef613afe7699751711f3eacbfe70bd6",
-      "size": 2424530596,
-      "version": "4.3"
-    }
-  ]
+    "response": [
+        {
+            "filename": "Project_Infinity-X-4.3-X6837-15.12.2026-GAPPS-UNOFFICIAL.zip",
+            "download": "https://pub-1fdd11e5d0d64a09a0d385ac24b344fb.r2.dev/ota/X6837/4.3/Project_Infinity-X-4.3-X6837-15.12.2026-GAPPS-UNOFFICIAL.zip",
+            "timestamp": 1797360982,
+            "md5": "d22e474e10eef3722384401585231f98",
+            "size": 2434406602,
+            "version": "4.3"
+        }
+    ]
 }
